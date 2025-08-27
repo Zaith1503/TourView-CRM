@@ -11,6 +11,8 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarSeparator,
+  SidebarHeader,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -27,10 +29,12 @@ import {
   Calendar as CalendarIcon,
   MessageSquareWarning,
   CreditCard,
+  MountainSnow,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "../ui/sidebar";
+import { Button } from "../ui/button";
 
 const mainNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
@@ -67,6 +71,21 @@ export function SidebarNav() {
 
   return (
     <Sidebar>
+      <SidebarHeader className="h-16 justify-center">
+          <div className={cn("flex items-center justify-between transition-all duration-300", state === 'collapsed' ? 'md:opacity-0 md:w-0' : 'md:opacity-100 md:w-full')}>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="shrink-0">
+                <MountainSnow className="size-5 text-primary" />
+              </Button>
+              <div className="flex flex-col items-start">
+                  <h2 className="text-lg font-semibold text-primary">
+                  TourView CRM
+                  </h2>
+              </div>
+            </div>
+            <SidebarTrigger />
+          </div>
+      </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           {mainNavItems.map((item) => (
@@ -76,7 +95,7 @@ export function SidebarNav() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                 >
-                  <item.icon className={`size-4 ${item.color}`} />
+                  <item.icon className={cn("size-4", item.color)} />
                   <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </SidebarMenuButton>
               </Link>
@@ -92,7 +111,7 @@ export function SidebarNav() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                 >
-                  <item.icon className={`size-4 ${item.color}`} />
+                  <item.icon className={cn("size-4", item.color)} />
                   <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </SidebarMenuButton>
               </Link>

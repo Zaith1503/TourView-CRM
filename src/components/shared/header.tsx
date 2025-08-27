@@ -18,25 +18,26 @@ import {
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
-import { SidebarTrigger } from "../ui/sidebar";
-import { useSidebar } from "../ui/sidebar";
+import { SidebarTrigger, useSidebar } from "../ui/sidebar";
 
 export function Header() {
     const { state } = useSidebar();
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:p-8">
       <div className="flex items-center gap-2">
-        <SidebarTrigger />
-        <div className="flex items-center gap-2">
-           <Button variant="ghost" size="icon" className="shrink-0">
-             <MountainSnow className="size-5 text-primary" />
-          </Button>
-          <div className="flex flex-col items-start">
-               <h2 className="text-lg font-semibold text-primary">
-              TourView CRM
-              </h2>
-          </div>
-        </div>
+        <SidebarTrigger className={state === 'expanded' ? 'md:hidden' : ''} />
+         {state === 'collapsed' && (
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="shrink-0">
+                <MountainSnow className="size-5 text-primary" />
+              </Button>
+              <div className="flex flex-col items-start">
+                  <h2 className="text-lg font-semibold text-primary">
+                  TourView CRM
+                  </h2>
+              </div>
+            </div>
+         )}
       </div>
 
       <div className="flex items-center gap-4">
