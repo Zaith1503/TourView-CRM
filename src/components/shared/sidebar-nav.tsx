@@ -17,7 +17,6 @@ import {
   Users,
   CalendarDays,
   FerrisWheel,
-  MountainSnow,
   BarChart3,
   Briefcase,
   Truck,
@@ -25,11 +24,14 @@ import {
   HeartHandshake,
   Calculator,
   Store,
+  MountainSnow,
+  Calendar as CalendarIcon,
 } from "lucide-react";
 import { Button } from "../ui/button";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/schedule", label: "Schedule", icon: CalendarIcon },
   { href: "/customers", label: "Customers", icon: Users },
   { href: "/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/tours", label: "Tours", icon: FerrisWheel },
@@ -59,16 +61,13 @@ export function SidebarNav() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={item.label}
-                  asChild
                 >
-                  <div>
-                    <item.icon className="size-4" />
-                    <span>{item.label}</span>
-                  </div>
+                  <item.icon className="size-4" />
+                  <span>{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
