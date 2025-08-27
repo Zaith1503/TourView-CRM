@@ -11,5 +11,4 @@ export const ai = genkit({
   logSinks: ['firebase'],
   traceSinks: ['firebase'],
   enableTracingAndMetrics: true,
-  model: 'googleai/your-custom-model-name',
 });
