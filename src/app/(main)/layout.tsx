@@ -1,6 +1,6 @@
 import { Header } from "@/components/shared/header";
 import { SidebarNav } from "@/components/shared/sidebar-nav";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 export default function AppLayout({
   children,
