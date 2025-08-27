@@ -1,28 +1,38 @@
+
 "use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Sparkles, Bot } from "lucide-react";
-
-const insights = [
-  "**Trend Alert:** 'Coastal Kayaking' revenue is up 25% month-over-month. Consider increasing capacity or adding more time slots.",
-  "**Occupancy Opportunity:** 'Historical Walking Tour' has a low occupancy rate on weekdays. Suggest running a '2-for-1' promotion Tuesday-Thursday.",
-  "**Customer Preference:** Customers who booked 'Mountain Adventure' also frequently inquire about 'Coastal Kayaking'. You could bundle these as an 'Adventure Package'.",
-];
+import { getBusinessInsight } from "@/ai/flows/business-insights-flow";
+import { tours, bookings } from "@/lib/data";
+import { useToast } from "@/hooks/use-toast";
 
 export function AiInsights() {
   const [currentInsight, setCurrentInsight] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const getInsight = () => {
+  const getInsight = async () => {
     setIsLoading(true);
     setCurrentInsight(null);
-    setTimeout(() => {
-      const randomIndex = Math.floor(Math.random() * insights.length);
-      setCurrentInsight(insights[randomIndex]);
+    try {
+      const response = await getBusinessInsight({
+        tours: JSON.stringify(tours),
+        bookings: JSON.stringify(bookings),
+      });
+      setCurrentInsight(response.insight);
+    } catch (error) {
+      console.error("Error fetching AI insight:", error);
+      toast({
+        title: "Error",
+        description: "Could not generate an insight. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   return (
