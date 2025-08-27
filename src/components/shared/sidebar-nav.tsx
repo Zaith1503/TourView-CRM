@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
@@ -25,13 +24,13 @@ import {
   HeartHandshake,
   Calculator,
   Store,
-  MountainSnow,
   Calendar as CalendarIcon,
   MessageSquareWarning,
   CreditCard,
 } from "lucide-react";
-import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+import { useSidebar } from "../ui/sidebar";
 
 const mainNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
@@ -55,6 +54,7 @@ const mgmtNavItems = [
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { state } = useSidebar();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -67,18 +67,6 @@ export function SidebarNav() {
 
   return (
     <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2">
-           <Button variant="ghost" size="icon" className="shrink-0">
-             <MountainSnow className="size-5 text-primary" />
-          </Button>
-          <div className="flex flex-col items-start">
-               <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">
-              TourView CRM
-              </h2>
-          </div>
-        </div>
-      </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           {mainNavItems.map((item) => (
