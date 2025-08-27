@@ -18,6 +18,7 @@ import {
   CalendarDays,
   FerrisWheel,
   MountainSnow,
+  BarChart3,
 } from "lucide-react";
 import { Button } from "../ui/button";
 
@@ -26,6 +27,7 @@ const navItems = [
   { href: "/customers", label: "Customers", icon: Users },
   { href: "/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/tours", label: "Tours", icon: FerrisWheel },
+  { href: "/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 export function SidebarNav() {
