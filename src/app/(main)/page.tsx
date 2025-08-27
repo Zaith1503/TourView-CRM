@@ -1,7 +1,6 @@
+
 import { PageHeader } from "@/components/shared/page-header";
 import { KpiCard } from "@/components/dashboard/kpi-card";
-import { RevenueChart } from "@/components/dashboard/revenue-chart";
-import { BookingsChart } from "@/components/dashboard/bookings-chart";
 import { AiInsights } from "@/components/dashboard/ai-insights";
 import {
   Users,
@@ -9,6 +8,9 @@ import {
   DollarSign,
   Star,
 } from "lucide-react";
+import { ReportBuilder } from "@/components/analytics/report-builder";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 
 export default function DashboardPage() {
   return (
@@ -21,11 +23,18 @@ export default function DashboardPage() {
           <KpiCard title="Active Customers" value="342" Icon={Users} />
           <KpiCard title="Satisfaction" value="4.8/5" Icon={Star} />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <RevenueChart />
-          <BookingsChart />
-        </div>
-        <div className="grid grid-cols-1">
+        <div className="grid grid-cols-1 gap-6">
+           <Card className="lg:col-span-2">
+                <CardHeader>
+                    <CardTitle>Dynamic Report Builder</CardTitle>
+                    <CardDescription>
+                        Create your own charts by selecting metrics and dimensions to analyze your data in real-time.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ReportBuilder />
+                </CardContent>
+            </Card>
           <AiInsights />
         </div>
       </div>
