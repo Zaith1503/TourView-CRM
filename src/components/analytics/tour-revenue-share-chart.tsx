@@ -7,12 +7,22 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import { tours } from "@/lib/data"
+import { tours, bookings } from "@/lib/data"
 
-const chartData = tours.map(tour => ({
-    name: tour.name,
-    revenue: tour.price * Math.floor(Math.random() * 50 + 10), // Mocked revenue
-    fill: `hsl(${Math.random() * 360}, 70%, 50%)`
+const revenueByTour = bookings.reduce((acc, booking) => {
+    if (booking.status === 'Canceled') return acc;
+    const tour = tours.find(t => t.id === booking.tourId);
+    if (tour) {
+        acc[tour.name] = (acc[tour.name] || 0) + tour.price;
+    }
+    return acc;
+}, {} as Record<string, number>);
+
+
+const chartData = Object.entries(revenueByTour).map(([name, revenue], index) => ({
+    name,
+    revenue,
+    fill: `hsl(var(--chart-${(index % 5) + 1}))`
 }))
 
 
@@ -34,7 +44,7 @@ export function TourRevenueShareChart() {
             <PieChart>
               <Tooltip
                 cursor={false}
-                content={<ChartTooltipContent hideLabel />}
+                content={<ChartTooltipContent hideLabel formatter={(value) => `$${value.toLocaleString()}`} />}
               />
               <Pie
                 data={chartData}
