@@ -59,11 +59,11 @@ export function SidebarNav() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+           <div className="flex items-center gap-2">
              <Button variant="ghost" size="icon" className="shrink-0">
                <MountainSnow className="size-5 text-primary" />
             </Button>
-            <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">TourView CRM</h2>
+            <h2 className="text-lg font-semibold text-primary">TourView CRM</h2>
           </div>
           <SidebarTrigger />
         </div>
