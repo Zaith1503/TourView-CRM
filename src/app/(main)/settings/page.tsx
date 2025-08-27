@@ -4,17 +4,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AppearanceForm } from "@/components/settings/appearance-form";
 import { AccountsPanel } from "@/components/settings/accounts-panel";
 import { DatabasePanel } from "@/components/settings/database-panel";
-import { Palette, Users, Database } from "lucide-react";
+import { LanguageForm } from "@/components/settings/language-form";
+import { Palette, Users, Database, Languages } from "lucide-react";
 
 export default function SettingsPage() {
   return (
     <div>
       <PageHeader title="Settings" />
       <Tabs defaultValue="appearance" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="appearance">
             <Palette className="mr-2 h-4 w-4" />
             Appearance
+          </TabsTrigger>
+          <TabsTrigger value="language">
+            <Languages className="mr-2 h-4 w-4" />
+            Language & Region
           </TabsTrigger>
           <TabsTrigger value="accounts">
             <Users className="mr-2 h-4 w-4" />
@@ -27,6 +32,9 @@ export default function SettingsPage() {
         </TabsList>
         <TabsContent value="appearance">
           <AppearanceForm />
+        </TabsContent>
+        <TabsContent value="language">
+          <LanguageForm />
         </TabsContent>
         <TabsContent value="accounts">
           <AccountsPanel />
