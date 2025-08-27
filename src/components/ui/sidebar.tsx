@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -72,7 +73,20 @@ const SidebarProvider = React.forwardRef<
 
     // This is the internal state of the sidebar.
     // We use openProp and setOpenProp for control from outside the component.
-    const [_open, _setOpen] = React.useState(defaultOpen)
+    const [isMounted, setIsMounted] = React.useState(false);
+    const getInitialOpen = () => {
+      if (typeof window === 'undefined') return defaultOpen;
+      const cookieValue = document.cookie.split('; ').find(row => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
+      return cookieValue ? cookieValue.split('=')[1] === 'true' : defaultOpen;
+    }
+
+    const [_open, _setOpen] = React.useState(getInitialOpen());
+
+    React.useEffect(() => {
+      setIsMounted(true);
+      _setOpen(getInitialOpen())
+    }, []);
+
     const open = openProp ?? _open
     const setOpen = React.useCallback(
       (value: boolean | ((value: boolean) => boolean)) => {
@@ -128,6 +142,10 @@ const SidebarProvider = React.forwardRef<
       }),
       [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
     )
+
+    if (!isMounted) {
+      return null;
+    }
 
     return (
       <SidebarContext.Provider value={contextValue}>
@@ -761,3 +779,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    
