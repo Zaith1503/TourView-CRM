@@ -85,8 +85,8 @@ export function SidebarNav() {
           </div>
           <div
             className={cn(
-              "p-2 group-data-[collapsible=icon]:-translate-x-2 transition-transform ease-in-out duration-300",
-              state === "collapsed" && "group-data-[collapsible=icon]:translate-x-0"
+              "p-2 transition-transform ease-in-out duration-300",
+              state === "collapsed" && "group-data-[collapsible=icon]:-translate-x-0"
             )}
           >
             <SidebarTrigger />
