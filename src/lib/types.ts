@@ -28,3 +28,13 @@ export type Booking = {
   bookingDate: Date;
   status: 'Confirmed' | 'Pending' | 'Canceled';
 };
+
+export type PQR = {
+  id: string;
+  customerId: string;
+  tourId: string;
+  date: Date;
+  subject: string;
+  comment: string;
+  rating: number;
+};

@@ -26,6 +26,7 @@ import {
   Store,
   MountainSnow,
   Calendar as CalendarIcon,
+  MessageSquareWarning,
 } from "lucide-react";
 import { Button } from "../ui/button";
 
@@ -36,6 +37,7 @@ const navItems = [
   { href: "/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/tours", label: "Tours", icon: FerrisWheel },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/pqr", label: "PQR & Comments", icon: MessageSquareWarning },
   { href: "/administration", label: "Administración", icon: Briefcase },
   { href: "/suppliers", label: "Proveedores", icon: Truck },
   { href: "/expenses", label: "Gastos", icon: Receipt },
