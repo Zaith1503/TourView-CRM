@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const NotificationEventSchema = z.object({
+const NotificationEventSchema = z.object({
   type: z.enum([
     'NEW_REVIEW',
     'HIGH_VALUE_BOOKING',
@@ -22,12 +22,12 @@ export const NotificationEventSchema = z.object({
 });
 export type NotificationEvent = z.infer<typeof NotificationEventSchema>;
 
-export const GenerateNotificationInputSchema = z.object({
+const GenerateNotificationInputSchema = z.object({
   event: NotificationEventSchema,
 });
 export type GenerateNotificationInput = z.infer<typeof GenerateNotificationInputSchema>;
 
-export const GenerateNotificationOutputSchema = z.object({
+const GenerateNotificationOutputSchema = z.object({
   title: z.string().describe('A short, catchy title for the notification.'),
   description: z.string().describe('A one-sentence summary of the event.'),
   icon: z.enum(['Star', 'DollarSign', 'Users', 'Package']).describe('The most relevant icon for the event.'),
