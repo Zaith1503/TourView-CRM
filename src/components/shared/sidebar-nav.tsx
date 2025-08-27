@@ -19,6 +19,12 @@ import {
   FerrisWheel,
   MountainSnow,
   BarChart3,
+  Briefcase,
+  Truck,
+  Receipt,
+  HeartHandshake,
+  Calculator,
+  Store,
 } from "lucide-react";
 import { Button } from "../ui/button";
 
@@ -28,6 +34,12 @@ const navItems = [
   { href: "/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/tours", label: "Tours", icon: FerrisWheel },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/administration", label: "Administración", icon: Briefcase },
+  { href: "/suppliers", label: "Proveedores", icon: Truck },
+  { href: "/expenses", label: "Gastos", icon: Receipt },
+  { href: "/hr", label: "Talento Humano", icon: HeartHandshake },
+  { href: "/accounting", label: "Contabilidad", icon: Calculator },
+  { href: "/commercial", label: "Comercial", icon: Store },
 ];
 
 export function SidebarNav() {
