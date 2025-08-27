@@ -26,7 +26,7 @@ export function AiInsights() {
   };
 
   return (
-    <Card className="col-span-1 lg:col-span-2">
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>AI-Powered Insights</CardTitle>
         <Button onClick={getInsight} disabled={isLoading}>

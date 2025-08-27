@@ -25,7 +25,9 @@ export default function DashboardPage() {
           <RevenueChart />
           <BookingsChart />
         </div>
-        <AiInsights />
+        <div className="grid grid-cols-1">
+          <AiInsights />
+        </div>
       </div>
     </div>
   );
