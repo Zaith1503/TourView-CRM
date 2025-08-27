@@ -15,11 +15,13 @@ import {
   Settings,
   User,
   MountainSnow,
+  Bell,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { SidebarTrigger, useSidebar } from "../ui/sidebar";
 import Link from "next/link";
+import { NotificationPanel } from "./notification-panel";
 
 export function Header() {
     const { state } = useSidebar();
@@ -42,6 +44,7 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-4">
+        <NotificationPanel />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-8 w-8 rounded-full">
