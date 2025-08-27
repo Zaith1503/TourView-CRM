@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -12,6 +13,7 @@ import {
   SidebarFooter,
   SidebarTrigger,
   SidebarSeparator,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -31,6 +33,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { useEffect, useState } from "react";
 
 const mainNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
@@ -54,6 +57,16 @@ const mgmtNavItems = [
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { state } = useSidebar();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <Sidebar>
@@ -63,9 +76,20 @@ export function SidebarNav() {
              <Button variant="ghost" size="icon" className="shrink-0">
                <MountainSnow className="size-5 text-primary" />
             </Button>
-            <h2 className="text-lg font-semibold text-primary">TourView CRM</h2>
+            <div className="flex flex-col items-start">
+                 <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">
+                TourView CRM
+                </h2>
+            </div>
           </div>
-          <SidebarTrigger />
+          <div
+            className={cn(
+              "p-2 group-data-[collapsible=icon]:-translate-x-2 transition-transform ease-in-out duration-300",
+              state === "collapsed" && "group-data-[collapsible=icon]:translate-x-0"
+            )}
+          >
+            <SidebarTrigger />
+          </div>
         </div>
       </SidebarHeader>
       <SidebarContent>
