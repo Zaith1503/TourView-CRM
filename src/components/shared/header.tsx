@@ -19,13 +19,14 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { SidebarTrigger, useSidebar } from "../ui/sidebar";
+import Link from "next/link";
 
 export function Header() {
     const { state } = useSidebar();
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:p-8">
       <div className="flex items-center gap-2">
-        {state === 'collapsed' ? <SidebarTrigger /> : <div></div>}
+        {(state === 'collapsed' || !state) && <SidebarTrigger />}
          {state === 'collapsed' && (
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" className="shrink-0">
@@ -61,10 +62,12 @@ export function Header() {
               <CreditCard className="mr-2 h-4 w-4" />
               <span>Billing</span>
             </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
+            <Link href="/settings">
+              <DropdownMenuItem>
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Settings</span>
+              </DropdownMenuItem>
+            </Link>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOut className="mr-2 h-4 w-4" />
