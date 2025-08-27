@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const mainNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
