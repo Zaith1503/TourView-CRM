@@ -15,9 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { MonthlyBookingsChart } from "@/components/analytics/monthly-bookings-chart";
-import { TourRevenueShareChart } from "@/components/analytics/tour-revenue-share-chart";
-import { BookingStatusDistributionChart } from "@/components/analytics/booking-status-distribution-chart";
 import { useState } from "react";
 import { ReportBuilder } from "@/components/analytics/report-builder";
 
@@ -25,7 +22,7 @@ export default function AnalyticsPage() {
     const [timeRange, setTimeRange] = useState("90");
   return (
     <div>
-      <PageHeader title="Analytics Dashboard">
+      <PageHeader title="Analytics & Reports">
         <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Select time range" />
@@ -37,26 +34,17 @@ export default function AnalyticsPage() {
             </SelectContent>
         </Select>
       </PageHeader>
-      <div className="grid gap-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <MonthlyBookingsChart />
-            <TourRevenueShareChart />
-        </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <BookingStatusDistributionChart />
-            <Card className="lg:col-span-2">
-                <CardHeader>
-                    <CardTitle>Custom Report Builder</CardTitle>
-                    <CardDescription>
-                        Create your own charts by selecting metrics and dimensions.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ReportBuilder />
-                </CardContent>
-            </Card>
-        </div>
-      </div>
+      <Card>
+          <CardHeader>
+              <CardTitle>Custom Report Builder</CardTitle>
+              <CardDescription>
+                  Create your own charts by selecting metrics, dimensions, and chart types to analyze your data in real-time.
+              </CardDescription>
+          </CardHeader>
+          <CardContent>
+              <ReportBuilder />
+          </CardContent>
+      </Card>
     </div>
   );
 }
