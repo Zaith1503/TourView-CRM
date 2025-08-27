@@ -83,7 +83,7 @@ export function SidebarNav() {
                   </h2>
               </div>
             </div>
-            <SidebarTrigger />
+            {state === 'expanded' && <SidebarTrigger />}
           </div>
       </SidebarHeader>
       <SidebarContent>
