@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Bell, Star, DollarSign, Users, PackageWarning } from "lucide-react";
+import { Bell, Star, DollarSign, Users, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -22,7 +22,7 @@ const iconMap = {
     Star: <Star className="h-5 w-5 text-yellow-400" />,
     DollarSign: <DollarSign className="h-5 w-5 text-green-400" />,
     Users: <Users className="h-5 w-5 text-blue-400" />,
-    PackageWarning: <PackageWarning className="h-5 w-5 text-orange-400" />,
+    Package: <Package className="h-5 w-5 text-orange-400" />,
 };
 
 export function NotificationPanel() {
@@ -99,4 +99,3 @@ export function NotificationPanel() {
     </Popover>
   );
 }
-

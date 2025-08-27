@@ -30,7 +30,7 @@ export type GenerateNotificationInput = z.infer<typeof GenerateNotificationInput
 export const GenerateNotificationOutputSchema = z.object({
   title: z.string().describe('A short, catchy title for the notification.'),
   description: z.string().describe('A one-sentence summary of the event.'),
-  icon: z.enum(['Star', 'DollarSign', 'Users', 'PackageWarning']).describe('The most relevant icon for the event.'),
+  icon: z.enum(['Star', 'DollarSign', 'Users', 'Package']).describe('The most relevant icon for the event.'),
 });
 export type GenerateNotificationOutput = z.infer<typeof GenerateNotificationOutputSchema>;
 
@@ -54,7 +54,7 @@ Based on the event, generate a notification with a title, description, and a rel
 - For 'NEW_REVIEW', the icon should be 'Star'.
 - For 'HIGH_VALUE_BOOKING', the icon should be 'DollarSign'.
 - For 'TOUR_ALMOST_FULL', the icon should be 'Users'.
-- For 'INVENTORY_LOW', the icon should be 'PackageWarning'.
+- For 'INVENTORY_LOW', the icon should be 'Package'.
 
 Example for NEW_REVIEW:
 - title: "New 5-Star Review!"
