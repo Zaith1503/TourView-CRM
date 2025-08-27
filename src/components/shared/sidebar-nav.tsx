@@ -11,9 +11,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
   SidebarSeparator,
-  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -34,7 +32,6 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
 
 const mainNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
@@ -58,7 +55,6 @@ const mgmtNavItems = [
 
 export function SidebarNav() {
   const pathname = usePathname();
-  const { state } = useSidebar();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -72,24 +68,14 @@ export function SidebarNav() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center justify-between">
-           <div className="flex items-center gap-2">
-             <Button variant="ghost" size="icon" className="shrink-0">
-               <MountainSnow className="size-5 text-primary" />
-            </Button>
-            <div className="flex flex-col items-start">
-                 <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">
-                TourView CRM
-                </h2>
-            </div>
-          </div>
-          <div
-            className={cn(
-              "p-2 transition-transform ease-in-out duration-300",
-              state === "collapsed" && "group-data-[collapsible=icon]:-translate-x-0"
-            )}
-          >
-            <SidebarTrigger />
+        <div className="flex items-center gap-2">
+           <Button variant="ghost" size="icon" className="shrink-0">
+             <MountainSnow className="size-5 text-primary" />
+          </Button>
+          <div className="flex flex-col items-start">
+               <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">
+              TourView CRM
+              </h2>
           </div>
         </div>
       </SidebarHeader>
