@@ -33,23 +33,23 @@ import {
 import { Button } from "../ui/button";
 
 const mainNavItems = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/schedule", label: "Schedule", icon: CalendarIcon },
-  { href: "/customers", label: "Customers", icon: Users },
-  { href: "/bookings", label: "Bookings", icon: CalendarDays },
-  { href: "/tours", label: "Tours", icon: FerrisWheel },
-  { href: "/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/pqr", label: "PQR & Comments", icon: MessageSquareWarning },
-  { href: "/payments", label: "Control de Pagos", icon: CreditCard },
+  { href: "/", label: "Dashboard", icon: LayoutDashboard, color: "text-sky-400" },
+  { href: "/schedule", label: "Schedule", icon: CalendarIcon, color: "text-rose-400" },
+  { href: "/customers", label: "Customers", icon: Users, color: "text-amber-400" },
+  { href: "/bookings", label: "Bookings", icon: CalendarDays, color: "text-violet-400" },
+  { href: "/tours", label: "Tours", icon: FerrisWheel, color: "text-emerald-400" },
+  { href: "/analytics", label: "Analytics", icon: BarChart3, color: "text-indigo-400" },
+  { href: "/pqr", label: "PQR & Comments", icon: MessageSquareWarning, color: "text-orange-400" },
+  { href: "/payments", label: "Control de Pagos", icon: CreditCard, color: "text-lime-400" },
 ];
 
 const mgmtNavItems = [
-  { href: "/administration", label: "Administración", icon: Briefcase },
-  { href: "/suppliers", label: "Proveedores", icon: Truck },
-  { href: "/expenses", label: "Gastos", icon: Receipt },
-  { href: "/hr", label: "Talento Humano", icon: HeartHandshake },
-  { href: "/accounting", label: "Contabilidad", icon: Calculator },
-  { href: "/commercial", label: "Comercial", icon: Store },
+  { href: "/administration", label: "Administración", icon: Briefcase, color: "text-cyan-400" },
+  { href: "/suppliers", label: "Proveedores", icon: Truck, color: "text-fuchsia-400" },
+  { href: "/expenses", label: "Gastos", icon: Receipt, color: "text-teal-400" },
+  { href: "/hr", label: "Talento Humano", icon: HeartHandshake, color: "text-pink-400" },
+  { href: "/accounting", label: "Contabilidad", icon: Calculator, color: "text-green-400" },
+  { href: "/commercial", label: "Comercial", icon: Store, color: "text-yellow-400" },
 ]
 
 export function SidebarNav() {
@@ -58,11 +58,14 @@ export function SidebarNav() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="shrink-0">
-             <MountainSnow className="size-5 text-primary" />
-          </Button>
-          <h2 className="text-lg font-semibold text-primary">TourView CRM</h2>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+             <Button variant="ghost" size="icon" className="shrink-0">
+               <MountainSnow className="size-5 text-primary" />
+            </Button>
+            <h2 className="text-lg font-semibold text-primary group-data-[collapsible=icon]:hidden">TourView CRM</h2>
+          </div>
+          <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -74,8 +77,8 @@ export function SidebarNav() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                 >
-                  <item.icon className="size-4" />
-                  <span>{item.label}</span>
+                  <item.icon className={`size-4 ${item.color}`} />
+                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -90,16 +93,18 @@ export function SidebarNav() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                 >
-                  <item.icon className="size-4" />
-                  <span>{item.label}</span>
+                  <item.icon className={`size-4 ${item.color}`} />
+                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarTrigger />
+      <SidebarFooter className="group-data-[collapsible=icon]:hidden">
+        <div className="p-4 text-xs text-center text-muted-foreground">
+            © 2024 TourView CRM
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
