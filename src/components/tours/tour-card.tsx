@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -13,14 +14,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Calendar, Users, DollarSign } from "lucide-react";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -31,21 +24,25 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { TourForm } from "./tour-form";
-import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
-export function TourCard({ tour }: { tour: Tour }) {
-  const [dialogOpen, setDialogOpen] = useState(false);
+type TourCardProps = {
+  tour: Tour;
+  onEdit: (tour: Tour) => void;
+  onDelete: (tourId: string) => void;
+}
+
+export function TourCard({ tour, onEdit, onDelete }: TourCardProps) {
   const { toast } = useToast();
 
   const handleDelete = () => {
+    onDelete(tour.id);
     toast({
-        title: "Tour Deleted",
-        description: `The tour "${tour.name}" has been deleted.`,
-        variant: "destructive"
+      title: "Tour Deleted",
+      description: `The tour "${tour.name}" has been deleted.`,
+      variant: "destructive",
     });
-  }
+  };
 
   return (
     <Card className="flex flex-col">
@@ -83,22 +80,9 @@ export function TourCard({ tour }: { tour: Tour }) {
         </div>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button variant="outline" size="sm">
-              <Pencil className="mr-2 h-4 w-4" /> Edit
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Edit Tour</DialogTitle>
-              <DialogDescription>
-                Make changes to the tour details below.
-              </DialogDescription>
-            </DialogHeader>
-            <TourForm tour={tour} onSuccess={() => setDialogOpen(false)} />
-          </DialogContent>
-        </Dialog>
+        <Button variant="outline" size="sm" onClick={() => onEdit(tour)}>
+          <Pencil className="mr-2 h-4 w-4" /> Edit
+        </Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="destructive" size="sm">

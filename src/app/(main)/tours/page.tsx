@@ -1,9 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { TourCard } from "@/components/tours/tour-card";
-import { tours } from "@/lib/data";
+import { tours as initialTours } from "@/lib/data";
+import type { Tour } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 import {
@@ -17,12 +19,41 @@ import {
 import { TourForm } from "@/components/tours/tour-form";
 
 export default function ToursPage() {
-    const [dialogOpen, setDialogOpen] = useState(false);
+  const [tours, setTours] = useState<Tour[]>(initialTours);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingTour, setEditingTour] = useState<Tour | undefined>(undefined);
+
+  const handleSuccess = (tour: Tour) => {
+    if (editingTour) {
+      setTours(tours.map((t) => (t.id === tour.id ? tour : t)));
+    } else {
+      setTours([...tours, { ...tour, id: `tour-${Date.now()}` }]);
+    }
+    setDialogOpen(false);
+    setEditingTour(undefined);
+  };
+
+  const handleDelete = (tourId: string) => {
+    setTours(tours.filter((t) => t.id !== tourId));
+  };
+  
+  const handleEdit = (tour: Tour) => {
+    setEditingTour(tour);
+    setDialogOpen(true);
+  }
 
   return (
     <div>
       <PageHeader title="Manage Tours">
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <Dialog
+          open={dialogOpen}
+          onOpenChange={(isOpen) => {
+            setDialogOpen(isOpen);
+            if (!isOpen) {
+              setEditingTour(undefined);
+            }
+          }}
+        >
           <DialogTrigger asChild>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
@@ -31,18 +62,20 @@ export default function ToursPage() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add a New Tour</DialogTitle>
+              <DialogTitle>{editingTour ? "Edit Tour" : "Add a New Tour"}</DialogTitle>
               <DialogDescription>
-                Fill in the details for the new tour.
+                {editingTour
+                  ? "Make changes to the tour details below."
+                  : "Fill in the details for the new tour."}
               </DialogDescription>
             </DialogHeader>
-            <TourForm onSuccess={() => setDialogOpen(false)} />
+            <TourForm tour={editingTour} onSuccess={handleSuccess} />
           </DialogContent>
         </Dialog>
       </PageHeader>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {tours.map((tour) => (
-          <TourCard key={tour.id} tour={tour} />
+          <TourCard key={tour.id} tour={tour} onEdit={handleEdit} onDelete={handleDelete} />
         ))}
       </div>
     </div>

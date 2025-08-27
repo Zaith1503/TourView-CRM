@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,11 +26,13 @@ const formSchema = z.object({
   capacity: z.coerce.number().int().min(1, { message: "Capacity must be at least 1." }),
   schedule: z.string().min(2, { message: "Schedule is required." }),
   description: z.string().min(10, { message: "Description must be at least 10 characters." }),
+  image: z.string().url({ message: "Please enter a valid URL." }),
+  dataAiHint: z.string().max(40, { message: "Hint cannot be more than 40 characters."}),
 });
 
 type TourFormProps = {
   tour?: Tour;
-  onSuccess: () => void;
+  onSuccess: (tour: Tour) => void;
 };
 
 export function TourForm({ tour, onSuccess }: TourFormProps) {
@@ -43,16 +46,17 @@ export function TourForm({ tour, onSuccess }: TourFormProps) {
       capacity: 10,
       schedule: "",
       description: "",
+      image: "https://picsum.photos/600/400",
+      dataAiHint: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     toast({
       title: tour ? "Tour Updated" : "Tour Created",
       description: `The tour "${values.name}" has been saved successfully.`,
     });
-    onSuccess();
+    onSuccess({ ...tour, ...values });
   }
 
   return (
@@ -137,6 +141,32 @@ export function TourForm({ tour, onSuccess }: TourFormProps) {
                   className="resize-none"
                   {...field}
                 />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="image"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Image URL</FormLabel>
+              <FormControl>
+                <Input placeholder="https://example.com/image.jpg" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+         <FormField
+          control={form.control}
+          name="dataAiHint"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Image AI Hint</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g. mountain landscape" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
